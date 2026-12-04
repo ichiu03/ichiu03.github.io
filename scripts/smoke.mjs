@@ -179,13 +179,13 @@ check("6. no .pdf files in out/ and no .pdf links", () => {
 });
 
 // ---------- 7. experience order ----------
-check("7. experience: Associate Software Engineer, Claritas, Software Engineering Intern, Decodables, Exsilio Solutions (in order)", () => {
+check("7. experience: Associate Software Engineer, Software Engineering Intern, Decodables, Exsilio Solutions (in order)", () => {
   const start = html.search(/\sid\s*=\s*"experience"/i);
   if (start < 0) return ['no id="experience"'];
   const after = html.slice(start + 1);
   const next = after.search(/\sid\s*=\s*"(about|projects|skills|contact)"/i);
   const section = toText(next < 0 ? after : after.slice(0, next));
-  const order = ["Associate Software Engineer", "Claritas", "Software Engineering Intern", "Decodables", "Exsilio Solutions"];
+  const order = ["Associate Software Engineer", "Software Engineering Intern", "Decodables", "Exsilio Solutions"];
   const pos = order.map((n) => section.indexOf(n));
   const problems = order.filter((n, i) => pos[i] < 0).map((n) => `"${n}" not found in experience section`);
   if (problems.length) return problems;
@@ -196,10 +196,18 @@ check("7. experience: Associate Software Engineer, Claritas, Software Engineerin
 });
 
 // ---------- 8. key facts ----------
-check("8. key facts: 10M+, 92%, $20K, Boston College, GPA 3.65", () =>
-  ["10M+", "92%", "$20K", "Boston College", "GPA 3.65"]
+check("8. key facts: top 25 priorities, 10M+, 92%, Boston College, GPA 3.65", () =>
+  ["top 25 priorities", "10M+", "92%", "Boston College", "GPA 3.65"]
     .filter((f) => !text.includes(f))
     .map((f) => `"${f}" not in page text`),
+);
+
+// ---------- 8b. facts left off on purpose (see docs/vision.md Decisions) ----------
+const rsc = existsSync(join(OUT, "index.txt")) ? readFileSync(join(OUT, "index.txt"), "utf8") : "";
+check("8b. left off: Claritas, Shure (NDA), $20K, 80+ rules", () =>
+  ["Claritas", "Shure", "$20K", "80+"]
+    .filter((f) => html.includes(f) || rsc.includes(f))
+    .map((f) => `"${f}" should not appear on the site`),
 );
 
 // ---------- 9. title + icon ----------

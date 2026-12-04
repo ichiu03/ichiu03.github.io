@@ -9,11 +9,11 @@ to real users, I build across the whole stack and into AI, and how to reach me.
 
 ## What success looks like
 - Experience and projects read as short stories: the problem, what I built, the result. Lead
-  with the strongest: Fidelity's "Saved Orders" (10M+ users), the agentic LLM pipeline at
-  Decodables, and the Claritas fullstack work.
-- Everything on my resume is on the site itself; there's no downloadable PDF.
-- Contact is an email button plus GitHub (github.com/ichiu03) and LinkedIn
-  (linkedin.com/in/ivan-chiu-32b87527b) links. No form, no backend.
+  with the strongest: Fidelity's "Saved Orders" (10M+ users) and the agentic LLM pipeline at
+  Decodables.
+- The resume's content is on the site itself (minus what the Decisions below leave out); there's
+  no downloadable PDF.
+- Contact is an email button plus a LinkedIn (linkedin.com/in/ivan-chiu-32b87527b) link. No form, no backend.
 - It feels like me and is memorable, not a template.
 - It's live on GitHub Pages at https://ichiu03.github.io.
 
@@ -54,3 +54,8 @@ to real users, I build across the whole stack and into AI, and how to reach me.
 - 2026-10-20: Design is mockup C ("restrained ink", `docs/design/mockup-c-ink.html`) as the base,
   plus a small pixel moon and torii from mockup A in the hero. A and B are kept for reference only.
 - 2026-10-20: Experience is listed newest first; standout numbers get highlighted instead.
+- 2026-12-04: No GitHub links anywhere on the site (no profile link, no repo links).
+- 2026-12-04: Claritas is left off the site. Exsilio never names its client (NDA). Decodables
+  leaves out the rule count and the code-sale amount.
+- 2026-12-04: Experience and Projects keep a short summary per entry with a native "Read more"
+  that expands into the business need, how it works, and what I built; stack chips stay visible.
