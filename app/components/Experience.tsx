@@ -24,6 +24,27 @@ function Metric({ children }: { children: ReactNode }) {
 
 const jobs: Job[] = [
   {
+    company: "Fidelity Investments",
+    role: "Associate Software Engineer",
+    when: "Aug 2026 – Present",
+    place: "Boston, MA",
+    story: [
+      <>
+        Selected for a rotational engineering team delivering strategic
+        initiatives ranked among Fidelity&rsquo;s <Metric>top 25 priorities</Metric>.
+        Developing an event-driven reconciliation framework that keeps data
+        consistent in real time across source-to-target ingestion pipelines
+        into SingleStore.
+      </>,
+      <>
+        Built a proof-of-concept environment combining Kafka event streaming,
+        trade-processing business logic, SingleStore Pipelines and a SingleStore
+        database to demonstrate end-to-end ingestion and processing.
+      </>,
+    ],
+    stack: ["Kafka", "SingleStore", "Event-driven architecture"],
+  },
+  {
     company: "Claritas",
     role: "Fullstack Software Engineer",
     when: "Dec 2025 – Mar 2026",

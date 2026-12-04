@@ -179,13 +179,13 @@ check("6. no .pdf files in out/ and no .pdf links", () => {
 });
 
 // ---------- 7. experience order ----------
-check("7. experience: Claritas, Fidelity Investments, Decodables, Exsilio Solutions (in order)", () => {
+check("7. experience: Associate Software Engineer, Claritas, Software Engineering Intern, Decodables, Exsilio Solutions (in order)", () => {
   const start = html.search(/\sid\s*=\s*"experience"/i);
   if (start < 0) return ['no id="experience"'];
   const after = html.slice(start + 1);
   const next = after.search(/\sid\s*=\s*"(about|projects|skills|contact)"/i);
   const section = toText(next < 0 ? after : after.slice(0, next));
-  const order = ["Claritas", "Fidelity Investments", "Decodables", "Exsilio Solutions"];
+  const order = ["Associate Software Engineer", "Claritas", "Software Engineering Intern", "Decodables", "Exsilio Solutions"];
   const pos = order.map((n) => section.indexOf(n));
   const problems = order.filter((n, i) => pos[i] < 0).map((n) => `"${n}" not found in experience section`);
   if (problems.length) return problems;

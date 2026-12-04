@@ -11,7 +11,7 @@ than inventing or rounding.
 | Skills (#skills) | `app/components/Skills.tsx` | `courses`, `skillGroups`, `spoken` |
 | Contact (#contact) | `app/components/Contact.tsx` | `EMAIL` const, `links` array |
 
-- Experience: wrap standout numbers in the `Metric` helper (currently 10M+ users, 92%, $20K).
+- Experience: wrap standout numbers in the `Metric` helper (currently top 25 priorities, 10M+ users, 92%, $20K).
   Projects underlines `result` and the featured card's number with inline spans instead.
 - Projects: each card shows a compact face; `details` (heading + bullet items) renders behind a
   native `<details>` "Read more", so it works without JS and stays static-export safe.
