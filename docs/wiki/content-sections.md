@@ -7,12 +7,17 @@ than inventing or rounding.
 | Section | File | Data |
 |---|---|---|
 | Experience (#experience) | `app/components/Experience.tsx` | `jobs` (newest first) |
-| Projects (#projects) | `app/components/Projects.tsx` | `projects` (`name, problem, built, stack, result?`), `agentRoles`; featured "How I build with AI agents" card is inline markup |
+| Projects (#projects) | `app/components/Projects.tsx` | `projects` (`name, context, problem, built, stack, result?, featured?, links?, details`), `agentRoles`; featured "How I build with AI agents" card is inline markup |
 | Skills (#skills) | `app/components/Skills.tsx` | `courses`, `skillGroups`, `spoken` |
 | Contact (#contact) | `app/components/Contact.tsx` | `EMAIL` const, `links` array |
 
 - Experience: wrap standout numbers in the `Metric` helper (currently 10M+ users, 92%, $20K).
   Projects underlines `result` and the featured card's number with inline spans instead.
+- Projects: each card shows a compact face; `details` (heading + bullet items) renders behind a
+  native `<details>` "Read more", so it works without JS and stays static-export safe.
+  `featured: true` spans both grid columns and lays its detail blocks out in three columns.
+  Project facts come from the resume plus the project's own repo; never claim work in a team
+  repo that the commit or PR history doesn't show as Ivan's.
 - Contact: email, GitHub, LinkedIn only. No form, no phone number, no street address, no PDF.
 - The [smoke checks](running-tests.md) assert experience order and key facts, so update
   `scripts/smoke.mjs` when those change.
