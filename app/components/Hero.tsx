@@ -22,7 +22,7 @@ export default function Hero() {
         </p>
         <h1
           id="hero-title"
-          className="max-w-[9.5ch] font-pixel text-[clamp(56px,11vw,132px)] leading-[.9] tracking-[.01em]"
+          className="max-w-[9.5ch] font-pixel text-[clamp(44px,7.7vw,92px)] leading-[.9] tracking-[.01em]"
         >
           Hey, I&apos;m Ivan Chiu<span className="text-vermilion">.</span>
         </h1>

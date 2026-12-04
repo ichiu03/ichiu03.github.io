@@ -148,7 +148,7 @@ export default function Experience() {
         <ol>
           {jobs.map((job) => (
             <li
-              key={job.company}
+              key={`${job.company}-${job.role}`}
               className="group grid grid-cols-1 gap-3 border-t border-line py-7 last:border-b md:grid-cols-[200px_1fr] md:gap-10 md:py-9"
             >
               <p className="font-pixel text-[21px] leading-[1.2] text-mist">

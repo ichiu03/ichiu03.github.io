@@ -1,6 +1,6 @@
 // Projects section (#projects): a featured "how I build with AI agents" story,
 // then expandable project cards (problem -> what was built, with a native
-// <details> "Read more" holding the full write-up), and a GitHub link.
+// <details> "Read more" holding the full write-up).
 // Styling extends docs/design/mockup-c-ink.html (section head, hairline
 // borders, ink-raised surfaces, pixel stack chips).
 
@@ -12,7 +12,6 @@ type Project = {
   stack: string[];
   result?: string; // headline number, underlined like the mockup's .metric
   featured?: boolean; // spans the full grid width on md+
-  links?: { label: string; href: string }[];
   details: { heading: string; items: string[] }[]; // the "Read more" write-up
 };
 
@@ -26,10 +25,6 @@ const projects: Project[] = [
       "Clients place trades and track portfolios, analysts and admins get their own dashboards, and order status streams live to the browser. I owned the production deployment on AWS end to end.",
     stack: ["Angular", "TypeScript", "Java 21", "Spring Boot", "PostgreSQL", "Kafka", "AWS", "Jenkins"],
     featured: true,
-    links: [
-      { label: "Backend repo", href: "https://github.com/ShadiSoufan44/ceo-trading-platform-backend" },
-      { label: "Frontend repo", href: "https://github.com/minagark/ceo-trading-platform" },
-    ],
     details: [
       {
         heading: "How it works",
@@ -102,7 +97,6 @@ const projects: Project[] = [
     built:
       "A SwiftUI iOS marketplace that matches swipe givers with swipe seekers by dining hall, with a feed that updates in real time. Built over the hackathon weekend.",
     stack: ["SwiftUI", "Firebase", "Firestore"],
-    links: [{ label: "Repo", href: "https://github.com/ichiu03/SwipeMe" }],
     details: [
       {
         heading: "How it works",
@@ -128,7 +122,6 @@ const projects: Project[] = [
       "A recognition pipeline in PyTorch and scikit-learn that compares four model families on two datasets, with Grad-CAM for interpretability.",
     stack: ["PyTorch", "scikit-learn", "Python"],
     result: "99% test accuracy",
-    links: [{ label: "Repo and paper", href: "https://github.com/ichiu03/ASL_MLGroupProject" }],
     details: [
       {
         heading: "Approach",
@@ -304,22 +297,6 @@ function ProjectCard({ project }: { project: Project }) {
             </div>
           ))}
         </div>
-        {project.links && (
-          <ul className="mt-5 flex list-none flex-wrap gap-x-5 gap-y-2 p-0">
-            {project.links.map((link) => (
-              <li key={link.href}>
-                <a
-                  href={link.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="font-pixel text-lg leading-none text-sakura underline-offset-4 hover:underline"
-                >
-                  {link.label} &rarr;
-                </a>
-              </li>
-            ))}
-          </ul>
-        )}
       </details>
     </li>
   );
@@ -434,17 +411,6 @@ export default function Projects() {
           ))}
         </ul>
 
-        <a
-          href="https://github.com/ichiu03"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="mt-10 inline-flex items-center gap-2.5 border-2 border-line px-[22px] pt-[13px] pb-3 font-pixel text-2xl leading-none text-washi no-underline transition-colors hover:border-sakura hover:text-sakura focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-sakura"
-        >
-          More on GitHub
-          <span className="text-xl" aria-hidden="true">
-            &rarr;
-          </span>
-        </a>
       </div>
     </section>
   );

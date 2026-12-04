@@ -123,17 +123,17 @@ check("3. every href=\"#x\" targets an existing id", () => {
 });
 
 // ---------- 4. contact links ----------
-check("4. contact: mailto, GitHub, LinkedIn; external <a> have rel noopener", () => {
+check("4. contact: mailto, LinkedIn, no GitHub; external <a> have rel noopener", () => {
   const problems = [];
   const hrefs = anchors.map((a) => a.attrs.href ?? "");
   const want = [
     "mailto:ivanchiu03@gmail.com",
-    "https://github.com/ichiu03",
     "https://www.linkedin.com/in/ivan-chiu-32b87527b",
   ];
   for (const w of want) {
     if (!hrefs.some((h) => h.replace(/\/$/, "") === w)) problems.push(`no <a href="${w}">`);
   }
+  for (const h of hrefs) if (/github\.com/i.test(h)) problems.push(`GitHub link should be gone: ${h}`);
   for (const a of anchors) {
     const href = a.attrs.href ?? "";
     if (/^(https?:)?\/\//i.test(href)) {

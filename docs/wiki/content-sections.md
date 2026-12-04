@@ -18,6 +18,6 @@ than inventing or rounding.
   `featured: true` spans both grid columns and lays its detail blocks out in three columns.
   Project facts come from the resume plus the project's own repo; never claim work in a team
   repo that the commit or PR history doesn't show as Ivan's.
-- Contact: email, GitHub, LinkedIn only. No form, no phone number, no street address, no PDF.
+- Contact: email and LinkedIn only (GitHub links removed 2026-12-04 at Ivan's request; no repo links anywhere). No form, no phone number, no street address, no PDF.
 - The [smoke checks](running-tests.md) assert experience order and key facts, so update
   `scripts/smoke.mjs` when those change.
